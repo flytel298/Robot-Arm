@@ -6,7 +6,8 @@
 #define MODE1                   0x00
 #define MODE2                   0x01
 #define PRE_SCALE               0xFE
-                                
+
+//ON保持0x00,修改OFF以调整转角
 #define BASE                    0x08
 #define LED0_ON_L               0x06
 #define LED0_ON_H               0x07

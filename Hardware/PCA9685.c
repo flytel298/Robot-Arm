@@ -1,7 +1,7 @@
 #include "stm32f10x.h"                  // Device header
 #include "PCA9685.h"
 #include "PCA9685_Reg.h"
-
+#include "Delay.h"
 void PCA9685_WaitEvent(I2C_TypeDef* I2Cx,uint32_t I2C_EVENT){
 	uint32_t Timeout=10000;
 	while(I2C_CheckEvent(I2C2,I2C_EVENT_MASTER_MODE_SELECT)!=SUCCESS){
@@ -67,13 +67,14 @@ void PCA9685_Init(void){
 	I2C_Cmd(I2C2,ENABLE);
 	
 	PCA9685_WriteReg(MODE1,0x10);
-	PCA9685_WriteReg(PRE_SCALE,0x97);
+	PCA9685_WriteReg(PRE_SCALE,121);
 	PCA9685_WriteReg(MODE1,0x20);
 	PCA9685_WriteReg(MODE2,0x04);
+	
 }
 
 void PCA9685_SetAngle(uint8_t RegAddress,float Theta){
-	uint16_t SetData=(uint16_t)(4095*(Theta/(180-0)*(25-5)+5)/200);
-	PCA9685_WriteReg(RegAddress,SetData & 0x00FF);
-	PCA9685_WriteReg(RegAddress+1,SetData & 0x0F00);
+	uint16_t SetData=(uint16_t)(4096*(Theta/(180-0)*(25-5)+5)/200);
+	PCA9685_WriteReg(RegAddress,(uint8_t)(SetData & 0xFF));
+	PCA9685_WriteReg(RegAddress+1,(uint8_t)((SetData>>8) & 0x0F));
 }

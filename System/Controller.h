@@ -20,6 +20,7 @@ typedef struct{
 static inline float clampf(float v);
 Angle Transform(float X,float Y,float Z,float Theta_Pitch,float Theta_Roll);
 Pose Response(float tarX,float tarY,float tarZ,float tarTheta_Pitch,float tarTheta_Roll);
+uint8_t ExtremeProtect(Angle Response);
 void Controller(void);
 
 #endif

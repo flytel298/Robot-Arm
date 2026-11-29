@@ -2,6 +2,7 @@
 /.vscode/launch.json
 /.settings
 /.eide/log
+/.eide/deps
 /.eide.usr.ctx.json
 
 # project out
@@ -13,3 +14,28 @@
 # eide template
 *.ept
 *.eide-template
+
+# keil build output
+/Listings
+/Objects
+*.uvguix.*
+*.dep
+*.lnp
+*.axf
+*.crf
+*.o
+*.d
+*.map
+*.lst
+*.sct
+*.hex
+*.bin
+JLinkLog.txt
+
+# debug config
+/DebugConfig
+
+# backup / temp
+*.bak
+*.orig
+*~

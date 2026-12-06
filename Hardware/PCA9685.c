@@ -46,6 +46,10 @@ uint8_t PCA9685_ReadReg(uint8_t RegAddress){
 }
 
 void PCA9685_Init(void){
+	/* Wait for the PCA9685 power-on reset, otherwise the very first I2C
+	   access may get no ACK and block forever in the event wait below. */
+	delay_ms(10);
+
 	RCC_APB1PeriphClockCmd(RCC_APB1Periph_I2C2,ENABLE);
 	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOB,ENABLE);
 	

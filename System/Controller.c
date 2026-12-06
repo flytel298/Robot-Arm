@@ -4,7 +4,6 @@
 #include "PCA9685.h"
 #include "PCA9685_Reg.h"
 #include "Delay.h"
-
 #include <math.h>
 
 //溢出纠正
@@ -37,19 +36,19 @@ Angle Transform(float X,float Y,float Z,float Theta_Pitch,float Theta_Roll){
 	
 	Angle_Structure.Theta_P2=180-(acosf(clampf((L1SQ+L2SQ-D_SQ)/(2*L1*L2)))*180/PI-90);
 	
-	Angle_Structure.Theta_O1=360-Theta_Pitch-Angle_Structure.Theta_P1-Angle_Structure.Theta_P2+15;//+15消除松动下垂和装配误差
+	Angle_Structure.Theta_O1=360-Theta_Pitch-Angle_Structure.Theta_P1-Angle_Structure.Theta_P2+10;//+10消除松动下垂和装配误差
 	
 	Angle_Structure.Theta_O2=90+Theta_Roll;
 
 	return Angle_Structure;
 }
 
-float Kmax=0.5;
-float Kmin=0.0005;
+float Kmax=0.3;
+float Kmin=0.08;
 float Kacc=0.0005;
 float Svalve=100;
-static float K=0.0005;
-static float Position[3]={0,90,90};
+static float K=0.08;
+static float Position[3]={0,110,90};
 static float Orientation[2]={0,0};
 
 Pose Response(float tarX,float tarY,float tarZ,float tarTheta_Pitch,float tarTheta_Roll){
